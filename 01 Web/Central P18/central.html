@@ -22,7 +22,7 @@ h1{font-size:clamp(30px,5vw,48px);font-weight:800;line-height:1.05;margin:24px 0
 .main{display:flex;gap:6px;background:var(--tinta);border:1px solid var(--line);border-radius:999px;padding:5px;width:max-content;max-width:100%;margin:0 0 20px}
 .mt{background:transparent;border:0;color:var(--mute);font-size:16px;padding:9px 20px;display:flex;gap:8px;align-items:center}
 .mt[aria-pressed="true"]{background:var(--lima);color:var(--tinta)}
-.mt .n{font-size:12px;border-radius:999px;padding:0 8px;background:var(--line);color:var(--papel)}
+.mt .n[hidden]{display:none}.mt .n{font-size:12px;border-radius:999px;padding:0 8px;background:var(--line);color:var(--papel)}
 .mt[aria-pressed="true"] .n{background:var(--tinta);color:var(--lima)}
 /* red P18 */
 .cobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
@@ -227,6 +227,191 @@ button.copy{font-size:12px;padding:3px 10px;background:transparent;color:var(--l
 @media (max-width:640px){.dia{grid-template-columns:48px minmax(0,1fr);gap:8px}.s-body{padding-left:8px}.t-dia b{font-size:15px}}
 @media (max-width:640px){.clip{grid-template-columns:1fr}.reel{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px}.group>summary{grid-template-columns:auto 1fr}.g-n{grid-column:2;justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
+
+/* Equipo: solo agentes, tarjetas claras */
+.ars{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ar{padding:16px;gap:12px}
+.ar-m{gap:8px}
+.mb.ag{display:block;padding:12px 14px;border-radius:12px;background:var(--prof);border:1px solid var(--line2)}
+.mb.ag:hover{border-color:var(--lima)}
+.mb.ag.sel{border-color:var(--lima);box-shadow:inset 3px 0 0 var(--lima)}
+.mb.ag.nuevo{background:transparent;border:1px dashed var(--line)}
+.mb.ag.nuevo b{color:var(--mute)}
+.mb-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mb-top b{font-size:15px}
+.mb.ag small{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.35}
+.mb-cu,.mb-now{display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--celeste)}
+.mb-now{color:var(--lima)}
+</style>
+<style id="p18-web">
+/* Capa visual estilo proyecto18.com: solo presentación (sin cambios de lógica ni datos).
+   Claro por defecto; con el dispositivo en modo oscuro se mantiene el look oscuro, con las mismas formas. */
+:root{
+  --r-card:24px;--r-sub:16px;--r-field:12px;--r-pill:999px;
+  --sh-1:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -18px rgba(20,37,29,.35);
+  --sh-2:0 1px 0 rgba(255,255,255,.6) inset,0 30px 60px -30px rgba(20,37,29,.45);
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --dur:.18s;
+}
+/* ---------- formas y ritmo (ambos temas) ---------- */
+body{font-family:'Manrope',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;padding-block:28px 72px}
+h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.035em;line-height:.98;margin:28px 0 10px}
+.lead{font-size:16px;line-height:1.6;margin-bottom:26px}
+.logo{letter-spacing:.06em;font-size:14px}
+.card,.group{border-radius:var(--r-card)}
+.card{padding:22px}
+.group>summary{padding:16px 22px}
+.clip,.reel{padding:18px 22px}
+.rcard,.ar,.cob{border-radius:var(--r-sub)}
+.ar{border-radius:var(--r-card);padding:18px}
+.t-dia{border-radius:14px}
+input,select,textarea{border-radius:var(--r-field);transition:border-color var(--dur),box-shadow var(--dur),background var(--dur)}
+.pub pre,.hist div,.parte,.mb,.mb.ag,.fe-n{border-radius:14px}
+button{transition:background var(--dur),color var(--dur),border-color var(--dur),transform var(--dur),box-shadow var(--dur)}
+button:not(:disabled):active{transform:translateY(1px)}
+button[aria-busy="true"]{cursor:progress;opacity:.7}
+.main{padding:6px;gap:4px}
+.mt{padding:10px 22px;font-weight:800;white-space:nowrap}
+.tabs{gap:2px;margin-bottom:24px}
+.tab{padding:12px 14px 11px}
+.slot>summary{border-radius:12px;padding:8px 10px}
+.rp-in{border-radius:var(--r-card) 0 0 var(--r-card);padding:22px}
+.lb img{border-radius:18px}
+@media (pointer:coarse){button,.mt,.tab,.seg button{min-height:42px}input,select{min-height:42px}.slot>summary{min-height:44px}}
+@media (max-width:640px){.card{padding:16px}.group>summary{padding:14px 16px}.clip,.reel{padding:14px 16px}.main{width:100%;overflow-x:auto}.mt{padding:9px 14px;font-size:15px}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}button:active{transform:none!important}}
+
+label.chk{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
+input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;accent-color:#172019}
+
+/* ---------- tema claro (por defecto) ---------- */
+@media not (prefers-color-scheme:dark){
+:root{
+  color-scheme:light;
+  --ink:#172019;--ink2:#3A463D;--surface:rgba(255,255,255,.78);--surface-solid:#fff;--field:#FAFAF4;
+  --line:rgba(23,32,25,.14);--line2:rgba(23,32,25,.08);--mute:#4E5A51;--hover:rgba(23,32,25,.04);
+  --focus:#42791B;--ok-t:#3C6E12;--warn-t:#8A4B0F;--bad-t:#A3261B;--sel:rgba(194,245,66,.22);
+}
+body{color:var(--ink);background:
+  radial-gradient(1100px 520px at 88% -8%,rgba(142,195,230,.55),transparent 62%),
+  radial-gradient(900px 480px at -10% 8%,rgba(194,245,66,.28),transparent 60%),
+  linear-gradient(180deg,#EEF6F7 0,#F5F5EB 420px) fixed;
+  background-color:#F5F5EB}
+/* tipografía y acentos: el lima va de fondo, nunca como texto sobre claro */
+.logo{color:var(--ink)}
+.chip{border-color:var(--ink);color:var(--ink);background:rgba(255,255,255,.6)}
+h1{color:var(--ink)}
+h1 em{color:var(--ink);background:linear-gradient(var(--lima),var(--lima)) 0 86%/100% .22em no-repeat}
+.lead,.hint,.msg,.c-meta,.path,.g-t>span,.empty{color:var(--mute)}
+label{color:var(--ink2)}
+.num,.g-res b,.hoy-tag,.d-fecha .hoy-tag,.ar-n,.rp-t,.cob b{color:var(--ok-t)}
+.cob b{color:var(--ink)}
+.pub-h,.hist b,.hrow figcaption b{color:var(--ok-t)}
+.mb-now{color:var(--ok-t)}.mb-cu{color:#2E6A93}
+.c-note,.rc-a,.eq-res .warn b{color:var(--warn-t)}
+a{color:#1F5F8B}
+.rtab a{color:var(--ink)}.rtab a:hover{color:var(--ok-t)}
+.chev{border-color:var(--ink)}
+#r-alta>summary{color:var(--ink)!important}
+[style*="color:var(--warn)"]{color:var(--warn-t)!important}
+/* navegación */
+.main{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mt{color:var(--ink2)}
+.mt:hover{background:var(--hover);color:var(--ink)}
+.mt[aria-pressed="true"]{background:var(--ink);color:#fff}
+.mt .n{background:rgba(23,32,25,.1);color:var(--ink)}
+.mt[aria-pressed="true"] .n{background:var(--lima);color:var(--ink)}
+.tabs{border-bottom-color:var(--line)}
+.tab{color:var(--mute)}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab .n{background:rgba(23,32,25,.08);color:var(--ink)}
+.tab[aria-selected="true"] .n{background:var(--lima);color:var(--ink)}
+.seg{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.9);box-shadow:var(--sh-1)}
+.seg button{color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg .n{background:rgba(23,32,25,.1);color:var(--ink)}
+.seg [aria-pressed="true"] .n{background:var(--lima);color:var(--ink)}
+/* superficies */
+.card,.group,.t-dia,.cob,.rcard,.ar{background:var(--surface);border-color:rgba(255,255,255,.95);box-shadow:var(--sh-1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ar,.rcard{border-top-color:var(--c)}
+.cob.vacio{border-color:var(--line)}
+.cob.on,.rcard:hover{background:#fff;border-color:var(--c)}
+.group>summary:hover,.slot>summary:hover,.rtab tbody tr:hover{background:var(--hover)}
+.g-body,.hdia{border-color:var(--line2)}
+.clip,.reel{border-top-color:var(--line2)}
+.dia.hoy,.t-dia.hoy{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),var(--sh-1)}
+.t-dot{border-color:var(--mute)}
+.rp-in{background:var(--surface-solid);box-shadow:var(--sh-2)}
+.rpanel{box-shadow:-30px 0 60px -20px rgba(20,37,29,.35)}
+.mb,.mb.ag{background:var(--field);border-color:var(--line2)}
+.mb.ag:hover{border-color:var(--ink)}
+.mb.ag.sel,.mb.sel{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--lima)}
+.mb.ag.nuevo,.mb.nuevo{background:transparent;border-color:var(--line)}
+.ar-nueva{border-color:var(--line);color:var(--mute);background:rgba(255,255,255,.35)}
+.ar-nueva:hover{color:var(--ink);border-color:var(--ink);background:rgba(255,255,255,.7)}
+.fe{border-left-color:var(--line)}.fe-n{background:#FFF6EA;border-left-color:#E6B98E}
+.pub pre,.hist div,.parte{background:var(--field);border-color:var(--line2)}
+.check{color:var(--mute);border-left-color:var(--celeste)}.check b{color:var(--ink)}
+.rtab th{color:var(--mute);border-bottom-color:var(--line)}
+.rtab td{border-bottom-color:var(--line2)}
+.rtab tbody tr.sel,.rtab tbody tr.sel:hover{background:var(--sel)}
+.rsort:hover,.rsort.on{color:var(--ink)}
+.eq-res b{color:var(--ink)}
+.clip .novid,.reel .novid,.ent-vid .novid,.sl-v{border-color:var(--line);color:var(--mute);background:rgba(255,255,255,.4)}
+.h-item img,.slides img,.hrow img,.sl-vid,.sl-v{border-color:var(--line2)}
+/* campos */
+input,select,textarea{background:var(--field);color:var(--ink);border-color:var(--line)}
+input::placeholder,textarea::placeholder{color:#7A857C}
+input:hover,select:hover,textarea:hover{border-color:rgba(23,32,25,.3)}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--ink);box-shadow:0 0 0 3px rgba(194,245,66,.55)}
+input:user-invalid,textarea:user-invalid{border-color:var(--bad-t)}
+.rtab input,.rtab select,.ar-t,.ar-d,.rp-name{background:transparent;border-color:transparent}
+.rtab input:hover,.rtab select:hover,.rtab input:focus,.rtab select:focus,.ar-t:hover,.ar-d:hover,.ar-t:focus,.ar-d:focus,.rp-name:hover,.rp-name:focus{background:#fff;border-color:var(--line)}
+/* botones píldora */
+button{background:var(--lima);border-color:var(--lima);color:var(--ink)}
+button:not(:disabled):hover{background:#D3FB6A;border-color:#D3FB6A;box-shadow:0 6px 16px -8px rgba(66,121,27,.6)}
+button.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+button.ok:not(:disabled):hover{background:#2A3A2E;border-color:#2A3A2E}
+button.ghost{background:rgba(255,255,255,.7);color:var(--ink);border-color:var(--line)}
+button.ghost:not(:disabled):hover{background:#fff;border-color:var(--ink);box-shadow:none}
+button.bad{background:transparent;color:var(--bad-t);border-color:rgba(163,38,27,.45)}
+button.bad:not(:disabled):hover{background:#FDECE9;border-color:var(--bad-t);box-shadow:none}
+button.copy{background:transparent;color:var(--ink);border-color:var(--line)}
+button.copy:not(:disabled):hover{background:var(--lima);border-color:var(--lima);box-shadow:none}
+.seg button:not(:disabled):hover,.mt:not(:disabled):hover,.tab:not(:disabled):hover{box-shadow:none}
+.seg button:not([aria-pressed="true"]):hover,.mt:not([aria-pressed="true"]):hover{background:var(--hover)}
+.tab:hover{background:none}
+button:disabled{opacity:.45}
+.rcard:hover,.mb:hover,.ar-nueva:hover{box-shadow:var(--sh-1)}
+.rcard,.mb,.ar-nueva,.rsort{background-clip:padding-box}
+/* etiquetas */
+.pill,.st{border:1px solid transparent}
+.pill{background:#fff;color:var(--ink);border-color:var(--line)}
+.p-ok,.e-area{background:var(--lima);border-color:var(--lima);color:var(--ink)}
+.p-warn,.e-dep{background:#F6DFC3;border-color:#F6DFC3;color:#5C3209}
+.p-bad{background:#FAD3CB;border-color:#FAD3CB;color:#7A1C12}
+.p-run,.e-fijo{background:#D4E9F6;border-color:#D4E9F6;color:#183F5C}
+.p-off,.e-falta{background:transparent;color:var(--mute);border-color:var(--line)}
+.p-dep{background:transparent;color:var(--ink);border-color:var(--ink)}
+.e-pub{background:var(--ink);color:#fff}
+/* foco visible */
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.rcard:focus-visible,.mb:focus-visible,.rsort:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.rtab tbody tr:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.saved{box-shadow:0 0 0 3px var(--lima)!important}
+/* visor de imágenes: queda oscuro a propósito */
+.lb .lbn{background:rgba(245,245,235,.18);color:#F5F5EB}
+.lb .lbx{background:var(--lima);color:var(--ink)}
+}
+
+/* ---------- tema oscuro: el de siempre, con degradado suave y las formas nuevas ---------- */
+@media (prefers-color-scheme:dark){
+body{background:radial-gradient(1000px 500px at 90% -10%,rgba(142,195,230,.14),transparent 60%),radial-gradient(800px 420px at -10% 0,rgba(194,245,66,.08),transparent 60%),var(--prof) fixed}
+.card,.group,.ar,.rcard,.cob,.t-dia{box-shadow:0 20px 40px -30px rgba(0,0,0,.6)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--lima)}
+button.ghost:not(:disabled):hover{border-color:var(--papel)}
+}
 </style>
 
 <div class="wrap">
@@ -342,7 +527,7 @@ button.copy{font-size:12px;padding:3px 10px;background:transparent;color:var(--l
   </section>
 
   <section id="v-equipo" role="tabpanel" hidden>
-    <p class="hint">Cómo se arma P18: cada área con sus agentes (⚙) y sus personas (👤). Tocá a cualquiera para ver qué hace y editarlo; los nombres de las áreas también se editan tocándolos. Cuando un agente necesita una decisión tuya, aparece a la derecha en "Te esperan".</p>
+    <p class="hint">El equipo de agentes de P18, por área. Cada tarjeta dice qué hace el agente, cuándo corre y en qué está ahora. Tocá uno para ver su ficha y editarla. Cuando un agente necesita una decisión tuya, aparece a la derecha en "Te esperan".</p>
     <div class="eq-res" id="eq-res"></div>
     <div class="eq">
       <div><div class="ars" id="eq-areas"></div><div class="leyenda" id="eq-leyenda"></div></div>
@@ -378,7 +563,7 @@ function show(v){if(!VIEWS.includes(v))v="material";const fuera=v==="red"||v==="
   $("bib-tabs").hidden=fuera;$("bib-lead").hidden=fuera;$("m-red").setAttribute("aria-pressed",v==="red");$("m-equipo").setAttribute("aria-pressed",v==="equipo");$("m-bib").setAttribute("aria-pressed",!fuera)}
 document.querySelectorAll(".mt").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;show(b.dataset.v)});
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;show(b.dataset.v)});
-addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+addEventListener("hashchange",()=>{show(location.hash.slice(1));scrollTo(0,0)});show(location.hash.slice(1));
 
 /* grupos abiertos: comodidad de cada persona */
 const abiertos=(()=>{try{return new Set(JSON.parse(localStorage.getItem("p18-abiertos")||"[]"))}catch(e){return new Set()}})();
@@ -634,7 +819,7 @@ function tarjeta(r){const [et,ec]=REST[r.estado]||REST.idea,av=aviso(r),c=COLOR[
   return `<button type="button" class="rcard" data-open="${esc(r.id)}" style="--c:${c}"><span class="rc-top"><span class="av">${esc(iniciales(r.nombre))}</span><span class="pill ${ec}">${et}</span></span>
     <b class="rc-n">${esc(r.nombre)}</b><span class="rc-r">${esc(r.rubro||"")}</span>
     <span class="rc-p"><span class="pill p-dep">${esc(r.tipo||"Otro")}</span><span class="rc-d"><i></i>${esc(r.dep||"Sin departamento")}</span></span>
-    ${av?`<span class="rc-a">● ${esc(av)}</span>`:r.paso?`<span class="rc-s">→ ${esc(r.paso)}</span>`:""}</button>`}
+    ${r.borrador&&r.borrador.texto?`<span class="rc-a">✉ Alianzas te dejó un mensaje listo</span>`:av?`<span class="rc-a">● ${esc(av)}</span>`:r.paso?`<span class="rc-s">→ ${esc(r.paso)}</span>`:""}</button>`}
 let abierto=null;
 function panel(){const r=red.find(x=>x.id===abierto),pn=$("r-panel");if(!r){pn.hidden=true;return}
   if(!pn.hidden&&pn.contains(document.activeElement)&&document.activeElement.matches("input,textarea"))return; // no pisar lo que se está escribiendo
@@ -653,11 +838,16 @@ function panel(){const r=red.find(x=>x.id===abierto),pn=$("r-panel");if(!r){pn.h
       <label class="full">Notas<textarea rows="3" data-rf="nota" data-id="${esc(r.id)}">${esc(r.nota||"")}</textarea></label>
     </div>
     <div class="row">${r.contacto?contactoHTML(r.contacto):""}${r.entrevista_id?`<a href="#entrevistas" id="rp-ent">Ver su entrevista →</a>`:""}</div>
+    ${r.borrador&&r.borrador.texto?`<div class="pub"><div class="pub-h">Mensaje listo de Alianzas${r.borrador.canal?" · para mandar por "+esc(r.borrador.canal):""} <button class="copy" data-copy="${esc(r.borrador.texto)}">Copiar</button></div><pre>${esc(r.borrador.texto)}</pre><div class="row"><button type="button" class="ok rborr" data-id="${esc(r.id)}">Ya lo mandé</button><button type="button" class="ghost rborr-x" data-id="${esc(r.id)}">Descartar mensaje</button></div></div>`:""}
     <div class="pub-h">Historial${r.ultimo?` · último contacto ${fechaCorta(r.ultimo)}`:""}</div>
     <div class="row"><input class="rh-txt" placeholder="Qué hablaron (ej. le mandé la propuesta por DM)" style="flex:1"><button type="button" class="ok radd" data-id="${esc(r.id)}">Anotar</button></div>
     <div class="hist">${h.length?h.map(([x,i])=>`<div class="rh"><b>${fechaCorta(x.fecha)}${x.quien?" · "+esc(x.quien):""}</b><textarea rows="2" data-rh="${i}" data-id="${esc(r.id)}" aria-label="Nota del ${fechaCorta(x.fecha)}">${esc(x.texto)}</textarea><button type="button" class="ghost rhdel" data-rh="${i}" data-id="${esc(r.id)}">Borrar nota</button></div>`).join(""):`<div class="msg" style="border:0;background:none;padding:0">Todavía no hay nada anotado.</div>`}</div>
     <div class="row" style="margin-top:8px"><button type="button" class="ghost rdel" data-id="${esc(r.id)}">Borrar a esta persona</button></div></div>`;
   pn.hidden=false}
+document.addEventListener("click",async e=>{const b=e.target.closest("button.rborr,button.rborr-x");if(!b||!db)return;const r=red.find(x=>x.id===b.dataset.id);if(!r)return;b.disabled=true;
+  const now=Date.now(),upd={borrador:null,actualizado:now};
+  if(b.classList.contains("rborr")){upd.historial=[...(r.historial||[]),{fecha:now,texto:"Le mandé el mensaje que dejó Alianzas"+(r.borrador.canal?" ("+r.borrador.canal+")":""),quien:"Lauti"}];upd.ultimo=now;if(r.estado==="idea")upd.estado="contactado"}
+  await db.doc("red/"+r.id).update(upd).catch(()=>{b.disabled=false})});
 function abrir(id){abierto=id;$("r-panel").hidden=true;panel();const x=$("rp-x");x&&x.focus()}
 function cerrar(){abierto=null;$("r-panel").hidden=true}
 function renderRed(){
@@ -714,26 +904,27 @@ document.addEventListener("click",async e=>{
    equipo/<id> {nombre, rol, area, tipo: agente|humano, agente, estado: trabajando|espera|libre|error|por_crear, tarea, funcion, cuando, actualizado, orden}
    equipo_feed {agente, tipo: termino|necesita|empezo|error, texto, creado, resuelto, respuesta} */
 let equipo=[],eqAreas=[],feed=[],jugAbierto=null;
-const EQE={trabajando:["Trabajando","p-run","var(--lima)"],espera:["Te espera","p-warn","var(--warn)"],libre:["Libre","p-off","rgba(245,245,235,.5)"],error:["Con error","p-bad","var(--bad)"],por_crear:["Por crear","p-off","transparent"]};
+const EQE={trabajando:["Trabajando","p-run","var(--lima)"],espera:["Te espera","p-warn","var(--warn)"],libre:["Activo","p-ok","rgba(245,245,235,.5)"],error:["Con error","p-bad","var(--bad)"],por_crear:["Por crear","p-off","transparent"]};
 const hace=ms=>{if(!ms)return"";const m=Math.round((Date.now()-ms)/6e4);return m<1?"recién":m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
 const eIn=(j,f,ph,col)=>`<input data-ef="${f}" data-col="${col||"equipo"}" data-id="${esc(j.id)}" value="${esc(j[f]||"")}"${ph?` placeholder="${esc(ph)}"`:""}>`;
-function miembro(j,esp){const [et,,col]=EQE[j.estado]||EQE.libre,h=j.tipo==="humano",pend=esp.filter(f=>f.agente===j.id).length;
-  return `<button type="button" class="mb${h?" hum":""}${j.estado==="por_crear"?" nuevo":""}${j.id===jugAbierto?" sel":""}" data-jug="${esc(j.id)}" style="--e:${col}">
-    <span class="mb-i" aria-hidden="true">${h?"👤":"⚙"}</span><span class="mb-t"><b>${esc(j.nombre||"Sin nombre")}</b><small>${esc(j.rol||"")}</small></span>
-    <span class="mb-s">${pend?`<span class="pill p-warn">${pend} te espera${pend>1?"n":""}</span>`:h?"":`<span class="dot" title="${et}"></span><small>${et}</small>`}</span></button>`}
+function miembro(j,esp){const [et,ec]=EQE[j.estado]||EQE.libre,pend=esp.filter(f=>f.agente===j.id).length,nuevo=j.estado==="por_crear";
+  const est=pend?`<span class="pill p-warn">${pend} te espera${pend>1?"n":""}</span>`:`<span class="pill ${ec}">${et}</span>`;
+  return `<button type="button" class="mb ag${nuevo?" nuevo":""}${j.id===jugAbierto?" sel":""}" data-jug="${esc(j.id)}">
+    <span class="mb-t"><span class="mb-top"><b>${esc(j.nombre||"Sin nombre")}</b>${est}</span><small>${esc(j.rol||"")}</small>
+    ${j.estado==="trabajando"&&j.tarea?`<span class="mb-now">Ahora: ${esc(j.tarea)}</span>`:j.cuando?`<span class="mb-cu">${nuevo?"Va a correr: ":""}${esc(j.cuando)}</span>`:""}</span></button>`}
 function renderEquipo(){
   const esp=feed.filter(f=>f.tipo==="necesita"&&!f.resuelto);
-  $("n-equipo").textContent=esp.length;$("n-equipo").title=esp.length+" preguntas te esperan";
+  $("n-equipo").textContent=esp.length;$("n-equipo").hidden=!esp.length;$("n-equipo").title=esp.length+" preguntas te esperan";
   const ags=equipo.filter(j=>j.tipo!=="humano"),act=ags.filter(j=>j.estado!=="por_crear").length;
-  $("eq-res").innerHTML=`<span><b>${eqAreas.length}</b> áreas</span><span><b>${act}</b> agentes andando</span><span><b>${ags.length-act}</b> por crear</span><span><b>${equipo.filter(j=>j.tipo==="humano").length}</b> humanos</span>${esp.length?`<span class="warn"><b>${esp.length}</b> te esperan</span>`:""}`;
+  $("eq-res").innerHTML=`<span><b>${eqAreas.length}</b> áreas</span><span><b>${act}</b> agentes andando</span><span><b>${ags.length-act}</b> por crear</span>${esp.length?`<span class="warn"><b>${esp.length}</b> te esperan</span>`:""}`;
   const areas=eqAreas.slice().sort((a,b)=>(a.orden||0)-(b.orden||0));
-  $("eq-areas").innerHTML=areas.map(a=>{const ms=equipo.filter(j=>j.area===a.id).sort((x,y)=>(x.tipo==="humano")-(y.tipo==="humano")||(x.estado==="por_crear")-(y.estado==="por_crear")||(x.orden||0)-(y.orden||0));
+  $("eq-areas").innerHTML=areas.map(a=>{const ms=equipo.filter(j=>j.area===a.id&&j.tipo!=="humano").sort((x,y)=>(x.tipo==="humano")-(y.tipo==="humano")||(x.estado==="por_crear")-(y.estado==="por_crear")||(x.orden||0)-(y.orden||0));
     const vacio=!ms.some(j=>j.tipo!=="humano"&&j.estado!=="por_crear");
     return `<section class="ar" style="--c:${a.color||"var(--lima)"}"><header><span class="ar-n">${String(a.orden||"").padStart(2,"0")}</span><div><input class="ar-t" data-ef="nombre" data-col="equipo_areas" data-id="${esc(a.id)}" value="${esc(a.nombre)}" aria-label="Nombre del área"><input class="ar-d" data-ef="desc" data-col="equipo_areas" data-id="${esc(a.id)}" value="${esc(a.desc||"")}" placeholder="Qué cubre esta área" aria-label="Qué cubre"></div>${vacio?'<span class="pill p-off">Sin agentes andando</span>':""}</header>
-      <div class="ar-m">${ms.map(j=>miembro(j,esp)).join("")||'<div class="msg">Nadie todavía.</div>'}</div>
-      <div class="row ar-add"><button type="button" class="ghost eq-add" data-area="${esc(a.id)}" data-t="agente">+ Agente</button><button type="button" class="ghost eq-add" data-area="${esc(a.id)}" data-t="humano">+ Persona</button></div></section>`}).join("")
+      <div class="ar-m">${ms.map(j=>miembro(j,esp)).join("")||'<div class="msg">Todavía no hay agentes en esta área.</div>'}</div>
+      <div class="row ar-add"><button type="button" class="ghost eq-add" data-area="${esc(a.id)}" data-t="agente">+ Agente</button></div></section>`}).join("")
     +`<button type="button" class="ar ar-nueva" id="eq-add-area">+ Nueva área</button>`;
-  $("eq-leyenda").innerHTML=Object.entries(EQE).map(([k,[t,,c]])=>`<span><i style="background:${c};${k==="por_crear"?"border:1px dashed var(--mute)":""}"></i>${t}</span>`).join("")+`<span>⚙ agente · 👤 persona</span>`;
+  $("eq-leyenda").innerHTML=Object.entries(EQE).map(([k,[t,,c]])=>`<span><i style="background:${c};${k==="por_crear"?"border:1px dashed var(--mute)":""}"></i>${t}</span>`).join("")+``;
   const nom=id=>(equipo.find(j=>j.id===id)||{}).nombre||id;
   const ult=feed.filter(f=>!(f.tipo==="necesita"&&!f.resuelto)).slice(0,25);
   $("eq-feed").innerHTML=(esp.length?`<div class="pub-h">Te esperan (${esp.length})</div>${esp.map(f=>`<div class="fe fe-n"><b>${esc(nom(f.agente))} te necesita</b> <span class="msg">${hace(f.creado)}</span><div>${esc(f.texto)}</div>
@@ -785,12 +976,12 @@ function renderOp(){
   $("rs-on").textContent=nuevas.length;
   const cl=$("o-clase").value,fd=$("o-fdep").value,pr=$("o-pri").value,q=$("o-buscar").value.trim().toLowerCase(),ve=$("o-ver").value;
   const v=oport.filter(o=>(ve==="todas"||o.estado===ve)&&(!cl||o.clase===cl)&&(!fd||o.dep===fd)&&(!pr||o.prioridad===pr)&&(!q||[o.nombre,o.resumen,o.tema,o.tipo,o.profesion].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>(PRI[a.prioridad]??3)-(PRI[b.prioridad]??3)||(PRI[a.facilidad]??3)-(PRI[b.facilidad]??3)||a.nombre.localeCompare(b.nombre));
+    .sort((a,b)=>(!!b.sugerida-!!a.sugerida)||(PRI[a.prioridad]??3)-(PRI[b.prioridad]??3)||(PRI[a.facilidad]??3)-(PRI[b.facilidad]??3)||a.nombre.localeCompare(b.nombre));
   $("o-cuenta").textContent=`${v.length} de ${oport.length}`;
   if(!oport.length){$("o-lista").innerHTML='<div class="empty card">Cargando oportunidades…</div>';return}
   if(!v.length){$("o-lista").innerHTML='<div class="empty card">Nada coincide con el filtro.</div>';return}
   $("o-lista").innerHTML=`<div class="card tdep"><div class="tscroll"><table class="rtab otab"><thead><tr><th>Quién</th><th>Qué aporta</th><th>Departamento P18</th><th>Prioridad</th><th>Links</th><th></th></tr></thead><tbody>${v.map(o=>`<tr data-op="${esc(o.id)}" tabindex="0" style="--c:${COLOR[o.dep]||"var(--mute)"}"${o.id===opAbierta?' class="sel"':""}>
-    <td><span class="rn"><span class="av sm">${esc(iniciales(o.nombre))}</span><span><b>${esc(o.nombre)}</b><small>${o.clase==="speaker"?"Speaker":"Colaborador"} · ${esc(o.tipo||o.profesion||"")}</small></span></span></td>
+    <td><span class="rn"><span class="av sm">${esc(iniciales(o.nombre))}</span><span><b>${esc(o.nombre)}</b><small>${o.clase==="speaker"?"Speaker":"Colaborador"} · ${esc(o.tipo||o.profesion||"")}</small>${o.sugerida&&o.estado==="nueva"?'<span class="pill p-warn" style="margin-top:4px;display:inline-block">Sugerida por Alianzas</span>':""}</span></span></td>
     <td class="o-res">${esc(o.resumen||"")}</td><td><span class="rc-d"><i></i>${esc(o.dep||"")}</span></td>
     <td><span class="pill ${o.prioridad==="Alta"?"p-ok":o.prioridad==="Media"?"p-warn":"p-off"}">${esc(o.prioridad||"—")}</span>${o.facilidad?`<div class="msg">Contacto ${esc(o.facilidad.toLowerCase())}</div>`:""}</td>
     <td class="o-l">${lnk(o.ig,"IG")}${lnk(o.li,"in")}${lnk(o.web,"Web")}</td>
@@ -801,6 +992,7 @@ function panelOp(){const o=oport.find(x=>x.id===opAbierta),pn=$("o-panel");if(!o
   pn.innerHTML=`<div class="rp-in" style="--c:${COLOR[o.dep]||"var(--mute)"}"><div class="rp-h"><span class="av">${esc(iniciales(o.nombre))}</span><div><b style="font-size:20px">${esc(o.nombre)}</b><div class="msg">${o.clase==="speaker"?"Speaker":"Colaborador"} · ${esc(o.tipo||o.profesion||"")}</div></div><button type="button" class="ghost" id="o-x" aria-label="Cerrar">✕</button></div>
     <div class="row"><span class="pill ${o.prioridad==="Alta"?"p-ok":"p-warn"}">Prioridad ${esc(o.prioridad||"")}</span>${o.facilidad?`<span class="pill p-off">Contacto ${esc(o.facilidad.toLowerCase())}</span>`:""}<span class="pill" style="background:${COLOR[o.dep]||"var(--papel)"}">${esc(o.dep||"")}</span></div>
     <div class="row">${lnk(o.ig,"Instagram")}${lnk(o.li,"LinkedIn")}${lnk(o.web,"Web")}${lnk(o.contacto,"Contacto")}${lnk(o.fuente,"Fuente")}</div>
+    ${o.sugerida?`<div class="pub"><div class="pub-h">Sugerida por Alianzas</div><div class="c-why">${esc(o.sugerida.motivo||"")}</div>${o.sugerida.mensaje?`<div class="pub-h">Mensaje listo <button class="copy" data-copy="${esc(o.sugerida.mensaje)}">Copiar</button></div><pre>${esc(o.sugerida.mensaje)}</pre>`:""}</div>`:""}
     ${fila(o.clase==="speaker"?"Charla posible":"Qué aporta",o.resumen)}${fila("A qué se dedica",o.profesion)}${fila("Experiencia",o.experiencia)}${fila("Qué podría enseñar",o.ensena)}${fila("Por qué contactarlo",o.porque)}${fila("Tema en el Excel",o.tema)}${fila("Dónde",o.ubic)}${fila("Observaciones",o.obs)}
     <div class="row">${o.estado==="nueva"?`<button type="button" class="ok o-sum" data-id="${esc(o.id)}">Sumar a la red</button><button type="button" class="bad o-des" data-id="${esc(o.id)}">Descartar</button>`:`<button type="button" class="ghost o-vol" data-id="${esc(o.id)}">Volver a oportunidades</button>`}</div></div>`;
   pn.hidden=false}
